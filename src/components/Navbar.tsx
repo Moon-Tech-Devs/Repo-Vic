@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Phone } from "lucide-react";
 
 const Navbar = () => (
   <motion.nav
@@ -8,21 +9,22 @@ const Navbar = () => (
     className="fixed top-0 left-0 right-0 z-50 glass-panel"
   >
     <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-      <span className="text-xl font-bold gradient-text">AeroFlow</span>
+      <span className="text-xl font-bold gradient-text">SmileCare</span>
       <div className="hidden md:flex gap-8">
-        {["Features", "About", "Gallery", "Contact"].map((item) => (
+        {["Services", "About", "Benefits", "Testimonials", "Contact"].map((item) => (
           <a key={item} href={`#${item.toLowerCase()}`}
             className="text-muted-foreground hover:text-foreground transition-colors text-sm font-light">
             {item}
           </a>
         ))}
       </div>
-      <button
-        className="btn-glow px-5 py-2 rounded-full text-primary-foreground text-sm font-medium"
-        style={{ background: "var(--gradient-aqua)" }}
+      <a
+        href="#appointment"
+        className="btn-float inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-primary-foreground text-sm font-medium"
+        style={{ background: "var(--gradient-dental)" }}
       >
-        Get Started
-      </button>
+        <Phone className="w-4 h-4" /> Book Now
+      </a>
     </div>
   </motion.nav>
 );
