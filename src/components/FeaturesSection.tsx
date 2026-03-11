@@ -1,15 +1,16 @@
 import { motion } from "framer-motion";
-import { Droplets, Sparkles, Layers, Zap } from "lucide-react";
+import { Sparkles, SmilePlus, Stethoscope, Wrench, HeartPulse } from "lucide-react";
 
-const features = [
-  { icon: Droplets, title: "Fluid Design", desc: "Organic shapes and flowing layouts that feel alive." },
-  { icon: Sparkles, title: "Crystal Clear", desc: "Glass-like transparency for a premium, airy feel." },
-  { icon: Layers, title: "Layered Depth", desc: "Subtle depth cues that create a sense of dimension." },
-  { icon: Zap, title: "Swift & Light", desc: "Performant animations that feel instant and smooth." },
+const services = [
+  { icon: Sparkles, title: "Teeth Whitening", desc: "Professional whitening for a brilliant, confident smile." },
+  { icon: SmilePlus, title: "Dental Cleaning", desc: "Thorough cleaning to maintain healthy gums and teeth." },
+  { icon: Stethoscope, title: "General Dentistry", desc: "Comprehensive check-ups, fillings, and preventive care." },
+  { icon: Wrench, title: "Orthodontics", desc: "Modern braces and aligners for a perfectly straight smile." },
+  { icon: HeartPulse, title: "Implants", desc: "Natural-looking dental implants for lasting restoration." },
 ];
 
 const FeaturesSection = () => (
-  <section className="py-32 relative z-10">
+  <section className="py-28 relative z-10">
     <div className="container mx-auto px-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -19,17 +20,17 @@ const FeaturesSection = () => (
         className="text-center mb-16"
       >
         <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-          Designed with <span className="gradient-text">Purpose</span>
+          Our <span className="gradient-text">Services</span>
         </h2>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto font-light">
-          Every detail crafted for clarity and delight.
+          Comprehensive dental care tailored to your needs.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {features.map((f, i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        {services.map((s, i) => (
           <motion.div
-            key={f.title}
+            key={s.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -37,11 +38,11 @@ const FeaturesSection = () => (
             className="glass-card p-8 text-center group cursor-default"
           >
             <div className="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-              style={{ background: "var(--gradient-aqua)" }}>
-              <f.icon className="w-7 h-7 text-primary-foreground" />
+              style={{ background: "var(--gradient-dental)" }}>
+              <s.icon className="w-7 h-7 text-primary-foreground" />
             </div>
-            <h3 className="text-lg font-semibold mb-2 text-foreground">{f.title}</h3>
-            <p className="text-muted-foreground font-light text-sm leading-relaxed">{f.desc}</p>
+            <h3 className="text-lg font-semibold mb-2 text-foreground">{s.title}</h3>
+            <p className="text-muted-foreground font-light text-sm leading-relaxed">{s.desc}</p>
           </motion.div>
         ))}
       </div>

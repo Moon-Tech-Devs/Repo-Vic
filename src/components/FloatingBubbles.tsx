@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 
 const FloatingBubbles = () => {
-  const bubbles = useMemo(() => 
-    Array.from({ length: 15 }, (_, i) => ({
+  const bubbles = useMemo(() =>
+    Array.from({ length: 12 }, (_, i) => ({
       id: i,
-      size: Math.random() * 60 + 20,
+      size: Math.random() * 50 + 15,
       left: Math.random() * 100,
       delay: Math.random() * 15,
-      duration: Math.random() * 10 + 12,
-      opacity: Math.random() * 0.15 + 0.05,
+      duration: Math.random() * 10 + 14,
+      opacity: Math.random() * 0.12 + 0.04,
     })), []
   );
 
@@ -22,8 +22,8 @@ const FloatingBubbles = () => {
             width: b.size,
             height: b.size,
             left: `${b.left}%`,
-            background: `radial-gradient(circle at 30% 30%, hsla(195, 85%, 70%, ${b.opacity + 0.1}), hsla(180, 70%, 60%, ${b.opacity}))`,
-            border: `1px solid hsla(200, 60%, 80%, ${b.opacity})`,
+            background: `radial-gradient(circle at 30% 30%, hsla(210, 70%, 75%, ${b.opacity + 0.08}), hsla(200, 60%, 65%, ${b.opacity}))`,
+            border: `1px solid hsla(210, 50%, 85%, ${b.opacity})`,
             animation: `bubble-rise ${b.duration}s ease-in-out infinite`,
             animationDelay: `${b.delay}s`,
           }}
